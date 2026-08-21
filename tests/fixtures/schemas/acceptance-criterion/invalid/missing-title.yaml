@@ -1,0 +1,4 @@
+id: AC-ORDER-001
+type: acceptance-criterion
+status: draft
+use_case_id: UC-ORDER-003

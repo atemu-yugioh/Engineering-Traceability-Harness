@@ -1,0 +1,8 @@
+id: AC-AUTH-002
+type: acceptance-criterion
+title: Valid credentials grant access
+status: proposed
+use_case_id: UC-AUTH-001
+owner: team:identity
+tags:
+  - authentication

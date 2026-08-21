@@ -1,0 +1,26 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://engineering-traceability-harness.invalid/core/schemas/acceptance-criterion.schema.yaml
+title: AcceptanceCriterion
+description: Structural schema for a Phase 1 Acceptance Criterion document frontmatter.
+type: object
+allOf:
+  - $ref: ./base.schema.yaml#/$defs/entityProperties
+  - type: object
+    required:
+      - use_case_id
+    properties:
+      id:
+        type: string
+        pattern: '^AC-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3,}$'
+      type:
+        const: acceptance-criterion
+      status:
+        enum:
+          - draft
+          - proposed
+          - approved
+          - deprecated
+      use_case_id:
+        type: string
+        pattern: '^UC-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3,}$'
+unevaluatedProperties: false
