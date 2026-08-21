@@ -1,0 +1,7 @@
+id: TC-002
+type: test-case
+title: Login redirects correctly after authentication
+status: proposed
+acceptance_criteria:
+  - AC-AUTH-002
+  - AC-ORDER-001

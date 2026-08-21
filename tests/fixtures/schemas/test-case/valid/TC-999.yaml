@@ -1,0 +1,6 @@
+id: TC-999
+type: test-case
+title: Boundary-valid test case identifier
+status: approved
+acceptance_criteria:
+  - AC-PAYMENT-REFUND-003

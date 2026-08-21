@@ -1,0 +1,5 @@
+id: TC-001
+type: test-case
+status: draft
+acceptance_criteria:
+  - AC-AUTH-002

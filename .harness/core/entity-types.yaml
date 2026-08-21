@@ -21,6 +21,7 @@ entity_types:
   test-case:
     prefix: TC
     directory: test-cases
+    schema: schemas/test-case.schema.yaml
 
   decision:
     prefix: DEC

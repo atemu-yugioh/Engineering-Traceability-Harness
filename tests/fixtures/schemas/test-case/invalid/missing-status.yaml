@@ -1,0 +1,5 @@
+id: TC-001
+type: test-case
+title: Successful login with valid credentials
+acceptance_criteria:
+  - AC-AUTH-002
