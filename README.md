@@ -31,21 +31,38 @@ This is a conceptual flow, not a strict hierarchy. Typed shortcut edges are allo
 ## Repository structure
 
 ```text
-.harness/                 Harness configuration, schemas, relation and policy registries
-templates/                Authoring templates
-features/                 Future Feature documents
-business-rules/           Business Rule documents
-use-cases/                Future Use Case documents
-acceptance-criteria/      Future Acceptance Criterion documents
-test-cases/               Future Test Case documents
-decisions/                Future Decision and ADR documents
-changes/                  Future Change Request documents
-releases/                 Future Release documents
+.
+├── .harness/
+│   ├── VERSION
+│   ├── core/
+│   │   ├── entity-types.yaml
+│   │   ├── relation-types.yaml
+│   │   ├── policies.yaml
+│   │   ├── schemas/
+│   │   └── templates/
+│   └── harness.yaml
+├── traceability/
+│   ├── features/
+│   ├── business-rules/
+│   ├── use-cases/
+│   ├── acceptance-criteria/
+│   ├── test-cases/
+│   ├── decisions/
+│   ├── changes/
+│   └── releases/
+├── README.md
+└── AGENTS.md
 ```
 
-## Example Business Rule
+## Ownership boundaries
 
-[`BR-001`](business-rules/BR-001-payment-limit.md) is a draft Business Rule stating that a payment must not exceed the current outstanding payable balance. Its frontmatter carries identity, lifecycle, owner, scope, provenance, tags, and typed relationships; its Markdown body holds the human-readable rule.
+`.harness/core/` answers **how** the Harness interprets and validates traceability. It is vendored, tool-managed distribution content; a future `harness update` may replace `.harness/core/**` and `.harness/VERSION`.
+
+`.harness/harness.yaml` answers **how this project configures** the Harness. It is project-owned and contains project-specific settings and future overrides. Conceptual precedence is Harness core defaults followed by `harness.yaml` overrides; policy overrides extend the core policy registry rather than duplicate it.
+
+`traceability/` answers **what traceability knowledge exists in this project**: requirements, rules, use cases, acceptance criteria, tests, decisions, changes, and releases. It is project-owned. Installation and normal updates must never silently create, replace, or modify traceability documents. Any future transformation requires an explicit migration operation, separate from update.
+
+The initial layout deliberately contains no sample entities. A new project starts with empty traceability directories; its first Business Rule is project data, not Harness distribution content.
 
 ## Schema and policy
 

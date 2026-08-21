@@ -1,5 +1,5 @@
 $schema: https://json-schema.org/draft/2020-12/schema
-$id: base.schema.yaml
+$id: https://engineering-traceability-harness.invalid/core/schemas/base.schema.yaml
 title: BaseEntity
 description: Shared structural contract for all Harness entities.
 type: object

@@ -1,10 +1,10 @@
 $schema: https://json-schema.org/draft/2020-12/schema
-$id: business-rule.schema.yaml
+$id: https://engineering-traceability-harness.invalid/core/schemas/business-rule.schema.yaml
 title: BusinessRule
 description: Structural schema for a Phase 1 Business Rule document frontmatter.
 type: object
 allOf:
-  - $ref: base.schema.yaml#/$defs/entityProperties
+  - $ref: ./base.schema.yaml#/$defs/entityProperties
   - type: object
     properties:
       type:

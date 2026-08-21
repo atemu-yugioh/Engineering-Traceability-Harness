@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build the Git-native YAML/Markdown schema contract for Phase 1 traceability.
+**Goal:** Build the Git-native YAML/Markdown schema contract for Phase 1 traceability. This plan's original paths were superseded by the core/data layout refactor; current locations are documented in `2026-08-21-layout-refactor.md`.
 
 **Architecture:** Markdown documents hold human-readable specifications and YAML frontmatter holds machine-readable metadata. JSON Schema validates structure; separate YAML registries define edge semantics and declared governance policies.
 
@@ -22,8 +22,8 @@
 ### Task 1: Create the repository contract
 
 **Files:**
-- Create: `.harness/harness.yaml`, `.harness/relation-types.yaml`, `.harness/policies.yaml`
-- Create: `.harness/schemas/base.schema.yaml`, `.harness/schemas/business-rule.schema.yaml`
+- Create: `.harness/harness.yaml`, `.harness/core/relation-types.yaml`, `.harness/core/policies.yaml`
+- Create: `.harness/core/schemas/base.schema.yaml`, `.harness/core/schemas/business-rule.schema.yaml`
 - Create: empty domain directory `.gitkeep` files
 
 **Interfaces:**
@@ -44,7 +44,7 @@ Run a local parser over every `.yaml` file and require zero parse errors.
 ### Task 2: Add authoring guidance and example content
 
 **Files:**
-- Create: `AGENTS.md`, `.gitignore`, `templates/BR-template.md`, `business-rules/BR-001-payment-limit.md`
+- Create: `AGENTS.md`, `.gitignore`, and `.harness/core/templates/BR-template.md`; the initial sample Business Rule was later removed so a fresh project begins with no traceability data.
 - Modify: `README.md`
 
 **Interfaces:**
