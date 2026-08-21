@@ -16,6 +16,7 @@ entity_types:
   acceptance-criterion:
     prefix: AC
     directory: acceptance-criteria
+    schema: schemas/acceptance-criterion.schema.yaml
 
   test-case:
     prefix: TC

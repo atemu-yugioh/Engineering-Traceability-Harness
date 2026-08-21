@@ -1,0 +1,11 @@
+id: AC-PAYMENT-REFUND-003
+type: acceptance-criterion
+title: Approved refunds are issued
+status: approved
+use_case_id: UC-PAYMENT-REFUND-003
+provenance:
+  requested_by:
+    - team:finance
+external_refs:
+  - system: jira
+    ref: PAY-123
