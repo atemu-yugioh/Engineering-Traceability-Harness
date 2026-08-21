@@ -1,0 +1,4 @@
+id: TC-001
+type: test-case
+title: Successful login with valid credentials
+status: draft
