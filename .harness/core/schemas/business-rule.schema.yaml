@@ -7,6 +7,9 @@ allOf:
   - $ref: ./base.schema.yaml#/$defs/entityProperties
   - type: object
     properties:
+      id:
+        type: string
+        pattern: '^BR-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3,}$'
       type:
         const: business-rule
       status:

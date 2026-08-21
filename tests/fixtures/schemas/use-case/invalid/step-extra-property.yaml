@@ -1,0 +1,12 @@
+id: UC-ORDER-001
+type: use-case
+title: Refund an order
+status: draft
+actor: admin
+goal: Refund an eligible customer order.
+trigger: Admin requests a refund.
+main_flow:
+  - id: S1
+    actor: admin
+    action: Request refund.
+    notes: This property is not allowed.

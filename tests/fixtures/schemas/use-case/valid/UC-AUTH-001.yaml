@@ -1,0 +1,14 @@
+id: UC-AUTH-001
+type: use-case
+title: Sign in
+status: draft
+actor: user
+goal: Access the authenticated application.
+trigger: User submits credentials.
+main_flow:
+  - id: S1
+    actor: user
+    action: Submit credentials.
+  - id: S2
+    actor: system
+    action: Authenticate the user.

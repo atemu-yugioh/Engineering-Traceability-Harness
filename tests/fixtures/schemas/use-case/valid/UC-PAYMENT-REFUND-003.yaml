@@ -1,0 +1,14 @@
+id: UC-PAYMENT-REFUND-003
+type: use-case
+title: Refund a payment
+status: proposed
+actor: finance-agent
+goal: Return an eligible payment to the customer.
+trigger: Finance agent approves a refund request.
+main_flow:
+  - id: S1
+    actor: finance-agent
+    action: Approve the refund request.
+  - id: S2
+    actor: payment-service
+    action: Issue the refund.

@@ -4,7 +4,6 @@ title: BaseEntity
 description: Shared structural contract for all Harness entities.
 type: object
 $ref: '#/$defs/entityProperties'
-additionalProperties: false
 
 $defs:
   entityProperties:

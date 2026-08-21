@@ -1,0 +1,7 @@
+id: UC-ORDER-001
+type: use-case
+title: Refund an order
+status: draft
+actor: admin
+goal: Refund an eligible customer order.
+trigger: Admin requests a refund.

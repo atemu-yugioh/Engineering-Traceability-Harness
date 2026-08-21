@@ -11,6 +11,7 @@ entity_types:
   use-case:
     prefix: UC
     directory: use-cases
+    schema: schemas/use-case.schema.yaml
 
   acceptance-criterion:
     prefix: AC

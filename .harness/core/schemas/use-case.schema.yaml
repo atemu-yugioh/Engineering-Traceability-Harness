@@ -1,0 +1,71 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://engineering-traceability-harness.invalid/core/schemas/use-case.schema.yaml
+title: UseCase
+description: Structural schema for a Phase 1 Use Case document frontmatter.
+type: object
+allOf:
+  - $ref: ./base.schema.yaml#/$defs/entityProperties
+  - type: object
+    required:
+      - actor
+      - goal
+      - trigger
+      - main_flow
+    properties:
+      id:
+        type: string
+        pattern: '^UC-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3,}$'
+      type:
+        const: use-case
+      status:
+        enum:
+          - draft
+          - proposed
+          - approved
+          - deprecated
+      actor:
+        type: string
+        minLength: 1
+      goal:
+        type: string
+        minLength: 1
+      trigger:
+        type: string
+        minLength: 1
+      preconditions:
+        type: array
+        minItems: 1
+        items:
+          type: string
+          minLength: 1
+      main_flow:
+        type: array
+        minItems: 1
+        items:
+          $ref: '#/$defs/step'
+      postconditions:
+        type: array
+        minItems: 1
+        items:
+          type: string
+          minLength: 1
+unevaluatedProperties: false
+
+$defs:
+  step:
+    type: object
+    required:
+      - id
+      - actor
+      - action
+    properties:
+      id:
+        type: string
+        pattern: '^S[1-9][0-9]*$'
+      actor:
+        type: string
+        minLength: 1
+      action:
+        type: string
+        minLength: 1
+    additionalProperties: false
