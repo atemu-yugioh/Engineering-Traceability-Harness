@@ -1,0 +1,71 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: base.schema.yaml
+title: BaseEntity
+description: Shared structural contract for all Harness entities.
+type: object
+$ref: '#/$defs/entityProperties'
+additionalProperties: false
+
+$defs:
+  entityProperties:
+    type: object
+    required:
+      - id
+      - type
+      - title
+      - status
+    properties:
+      id:
+        type: string
+        pattern: '^[A-Z][A-Z0-9]*-[A-Z0-9][A-Z0-9.-]*$'
+        description: Globally unique stable identity; immutable by convention.
+      type:
+        type: string
+        minLength: 1
+      title:
+        type: string
+        minLength: 1
+        maxLength: 150
+      status:
+        type: string
+        minLength: 1
+      owner:
+        type: string
+        minLength: 1
+      relations:
+        type: object
+        additionalProperties:
+          type: array
+          items:
+            type: string
+            minLength: 1
+      provenance:
+        type: object
+        additionalProperties: true
+      tags:
+        type: array
+        uniqueItems: true
+        items:
+          type: string
+          minLength: 1
+      external_refs:
+        type: array
+        items:
+          type: object
+          required:
+            - system
+            - ref
+          properties:
+            system:
+              type: string
+              minLength: 1
+            ref:
+              type: string
+              minLength: 1
+            url:
+              type: string
+              format: uri
+          additionalProperties: false
+      extensions:
+        type: object
+        additionalProperties: true
