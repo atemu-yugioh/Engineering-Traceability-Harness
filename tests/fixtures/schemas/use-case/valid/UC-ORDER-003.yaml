@@ -1,0 +1,21 @@
+id: UC-ORDER-003
+type: use-case
+title: Refund an order
+status: approved
+actor: admin
+goal: Refund an eligible customer order.
+trigger: Admin requests a refund.
+preconditions:
+  - Order exists.
+main_flow:
+  - id: S1
+    actor: admin
+    action: Request refund.
+  - id: S2
+    actor: system
+    action: Process refund request.
+  - id: S3
+    actor: system
+    action: Complete refund.
+postconditions:
+  - Refund is completed.

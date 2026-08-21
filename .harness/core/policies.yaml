@@ -1,0 +1,42 @@
+policies:
+  BR001:
+    description: Approved Business Rule must have an owner.
+    entity_type: business-rule
+    severity: error
+    implementation: future
+
+  BR002:
+    description: Approved Business Rule must have provenance.rationale.
+    entity_type: business-rule
+    severity: error
+    implementation: future
+
+  BR003:
+    description: Approved Business Rule must have at least one provenance.confirmed_by.
+    entity_type: business-rule
+    severity: error
+    implementation: future
+
+  BR004:
+    description: Approved Business Rule should apply to at least one Feature.
+    entity_type: business-rule
+    severity: warning
+    implementation: future
+
+  BR005:
+    description: Approved Business Rule should eventually have downstream traceability through a Use Case or Acceptance Criterion.
+    entity_type: business-rule
+    severity: warning
+    implementation: future
+
+  BR006:
+    description: Deprecated Business Rule should have a superseding Business Rule or documented deprecation rationale.
+    entity_type: business-rule
+    severity: warning
+    implementation: future
+
+  BR007:
+    description: Material change to an approved Business Rule should be associated with changed_by to a Change Request.
+    entity_type: business-rule
+    severity: error
+    implementation: future

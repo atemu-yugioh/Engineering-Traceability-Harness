@@ -1,0 +1,38 @@
+entity_types:
+  feature:
+    prefix: FT
+    directory: features
+
+  business-rule:
+    prefix: BR
+    directory: business-rules
+    schema: schemas/business-rule.schema.yaml
+
+  use-case:
+    prefix: UC
+    directory: use-cases
+    schema: schemas/use-case.schema.yaml
+
+  acceptance-criterion:
+    prefix: AC
+    directory: acceptance-criteria
+
+  test-case:
+    prefix: TC
+    directory: test-cases
+
+  decision:
+    prefix: DEC
+    directory: decisions
+
+  architecture-decision:
+    prefix: ADR
+    directory: decisions
+
+  change-request:
+    prefix: CR
+    directory: changes
+
+  release:
+    prefix: REL
+    directory: releases

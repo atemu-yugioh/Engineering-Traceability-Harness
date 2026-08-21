@@ -1,0 +1,4 @@
+id: UC-PAYMENT-001
+type: business-rule
+title: Payment must not exceed outstanding balance
+status: draft

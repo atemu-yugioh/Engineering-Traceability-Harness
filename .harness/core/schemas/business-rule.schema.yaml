@@ -1,0 +1,90 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://engineering-traceability-harness.invalid/core/schemas/business-rule.schema.yaml
+title: BusinessRule
+description: Structural schema for a Phase 1 Business Rule document frontmatter.
+type: object
+allOf:
+  - $ref: ./base.schema.yaml#/$defs/entityProperties
+  - type: object
+    properties:
+      id:
+        type: string
+        pattern: '^BR-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3,}$'
+      type:
+        const: business-rule
+      status:
+        enum:
+          - draft
+          - proposed
+          - approved
+          - deprecated
+      scope:
+        type: object
+        properties:
+          applies_to:
+            type: array
+            items:
+              type: string
+              minLength: 1
+          excludes:
+            type: array
+            items:
+              type: string
+              minLength: 1
+        additionalProperties: false
+      relations:
+        type: object
+        properties:
+          applies_to:
+            type: array
+            items:
+              type: string
+              minLength: 1
+          introduced_by:
+            type: array
+            items:
+              type: string
+              minLength: 1
+          changed_by:
+            type: array
+            items:
+              type: string
+              minLength: 1
+          justified_by:
+            type: array
+            items:
+              type: string
+              minLength: 1
+          supersedes:
+            type: array
+            items:
+              type: string
+              minLength: 1
+        additionalProperties: false
+      provenance:
+        type: object
+        properties:
+          created_by:
+            type: string
+            minLength: 1
+          created_at:
+            type: string
+            format: date
+          requested_by:
+            type: array
+            items:
+              type: string
+              minLength: 1
+          confirmed_by:
+            type: array
+            items:
+              type: string
+              minLength: 1
+          confirmed_at:
+            type: string
+            format: date
+          rationale:
+            type: string
+            minLength: 1
+        additionalProperties: false
+unevaluatedProperties: false
