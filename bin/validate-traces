@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+require_relative '../lib/trace_validation'
+
+root = ARGV.fetch(0)
+core = ARGV.fetch(1, File.expand_path('../.harness/core', __dir__))
+diagnostics = TraceValidation::Validator.new(core).validate(root)
+diagnostics.each { |d| puts "#{d.code} #{d.path}: #{d.message}" }
+exit(diagnostics.empty? ? 0 : 1)

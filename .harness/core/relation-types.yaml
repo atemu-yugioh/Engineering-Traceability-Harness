@@ -1,55 +1,24 @@
 relations:
-  applies_to:
-    description: Entity applies within a feature or capability.
+  satisfies:
+    description: A use case satisfies a business rule.
     from:
-      - business-rule
+      - use-case
     to:
-      - feature
+      - business-rule
 
   belongs_to:
-    description: Entity belongs to the scope of another specification entity.
+    description: An acceptance criterion belongs to a use case.
     from:
       - acceptance-criterion
     to:
       - use-case
-
-  satisfies:
-    description: A use case realizes a business requirement.
-    from:
-      - use-case
-    to:
-      - business-rule
 
   verifies:
-    description: Entity provides verification evidence for a specification entity.
+    description: A test case verifies an acceptance criterion.
     from:
-      - acceptance-criterion
       - test-case
     to:
-      - business-rule
       - acceptance-criterion
-
-  introduced_by:
-    description: Entity was introduced through a Change Request.
-    from:
-      - business-rule
-    to:
-      - change-request
-
-  changed_by:
-    description: Entity was materially changed through a Change Request.
-    from:
-      - business-rule
-    to:
-      - change-request
-
-  justified_by:
-    description: Entity exists because of a recorded decision.
-    from:
-      - business-rule
-    to:
-      - decision
-      - architecture-decision
 
   supersedes:
     description: Entity replaces an earlier entity of the same type.

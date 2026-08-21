@@ -1,0 +1,10 @@
+extractions:
+  - path: relations
+    relation_from_key: true
+    cardinality: many
+  - path: use_case_id
+    relation: belongs_to
+    cardinality: one
+  - path: acceptance_criteria
+    relation: verifies
+    cardinality: many
