@@ -9,8 +9,8 @@ module TraceValidation
       @extractions = YAML.load_file(File.join(core_root, 'trace-extraction.yaml')).fetch('extractions')
     end
 
-    def validate(root)
-      artifacts = discover(root)
+    def validate(root, artifacts: nil)
+      artifacts ||= discover(root)
       index, diagnostics = index_artifacts(artifacts)
       edges(artifacts).each do |edge|
         definition = @relations[edge[:relation]]
