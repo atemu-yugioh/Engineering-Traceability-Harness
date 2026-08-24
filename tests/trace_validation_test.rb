@@ -10,10 +10,11 @@ class TraceValidationTest < Minitest::Test
     'unknown-relation' => 'TRACE_RELATION_UNKNOWN',
     'invalid-source-type' => 'TRACE_SOURCE_TYPE_NOT_ALLOWED',
     'invalid-target-type' => 'TRACE_TARGET_TYPE_NOT_ALLOWED',
-    'duplicate-edge' => 'TRACE_RELATION_DUPLICATE'
+    'duplicate-edge' => 'TRACE_RELATION_DUPLICATE',
+    'feature-missing-target' => 'TRACE_TARGET_NOT_FOUND'
   }
 
-  %w[complete-chain multiple-children supersedes-business-rule].each do |name|
+  %w[complete-chain multiple-children supersedes-business-rule feature-defined-by].each do |name|
     define_method("test_#{name}") { assert_empty validator.validate(File.join(ROOT, 'valid', name)) }
   end
 

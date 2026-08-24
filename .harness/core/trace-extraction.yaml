@@ -1,4 +1,7 @@
 extractions:
+  - path: business_rules
+    relation: defined_by
+    cardinality: many
   - path: relations
     relation_from_key: true
     cardinality: many

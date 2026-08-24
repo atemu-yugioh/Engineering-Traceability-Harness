@@ -1,7 +1,8 @@
 entity_types:
   feature:
-    prefix: FT
+    prefix: FEAT
     directory: features
+    schema: schemas/feature.schema.yaml
 
   business-rule:
     prefix: BR

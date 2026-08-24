@@ -1,4 +1,11 @@
 relations:
+  defined_by:
+    description: A feature is defined by a business rule.
+    from:
+      - feature
+    to:
+      - business-rule
+
   satisfies:
     description: A use case satisfies a business rule.
     from:
