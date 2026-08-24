@@ -1,0 +1,6 @@
+id: FEAT-42
+type: feature
+title: Empty Feature
+status: ready
+summary: A capability being defined.
+business_rules: []

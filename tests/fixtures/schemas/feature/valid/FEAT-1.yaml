@@ -1,0 +1,6 @@
+id: FEAT-1
+type: feature
+title: Completed Feature
+status: done
+summary: A completed capability.
+business_rules: []

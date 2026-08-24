@@ -1,0 +1,6 @@
+id: FEAT-001
+type: feature
+title: User Login
+status: draft
+summary: Allow users to authenticate.
+business_rules: [BR-PAYMENT-001]
