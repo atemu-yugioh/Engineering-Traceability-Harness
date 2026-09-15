@@ -1,24 +1,33 @@
 #!/usr/bin/env ruby
 require_relative '../lib/validation_runner'
+require_relative '../lib/feature_readiness'
 
 EXIT_SUCCESS = 0
 EXIT_VALIDATION_FAILURE = 1
 EXIT_INFRASTRUCTURE_FAILURE = 2
 
-unless ARGV == ['validate']
-  warn 'Usage: harness validate'
+unless ARGV == ['validate'] || (ARGV.length == 3 && ARGV.first(2) == ['feature', 'readiness'])
+  warn 'Usage: harness validate | harness feature readiness FEAT-...'
   exit EXIT_INFRASTRUCTURE_FAILURE
 end
 
 begin
   artifacts, diagnostics = ValidationRunner.new(Dir.pwd).validate
-  diagnostics.each { |diagnostic| puts "#{diagnostic.code} #{diagnostic.path}: #{diagnostic.message}" }
-  if diagnostics.empty?
-    puts "Validation passed: #{artifacts.length} artifacts"
-    exit EXIT_SUCCESS
+  if ARGV == ['validate']
+    diagnostics.each { |diagnostic| puts "#{diagnostic.code} #{diagnostic.path}: #{diagnostic.message}" }
+    if diagnostics.empty?
+      puts "Validation passed: #{artifacts.length} artifacts"
+      exit EXIT_SUCCESS
+    end
+    puts "Validation failed: #{diagnostics.length} errors"
+    exit EXIT_VALIDATION_FAILURE
+  else
+    feature_id = ARGV.last
+    result = FeatureReadiness::Evaluator.new.evaluate(feature_id, artifacts: artifacts, diagnostics: diagnostics)
+    result.diagnostics.each { |diagnostic| puts "#{diagnostic.code} #{diagnostic.path}: #{diagnostic.message}" }
+    puts "Feature #{feature_id}: #{result.state}"
+    exit(result.state == 'READY' ? EXIT_SUCCESS : EXIT_VALIDATION_FAILURE)
   end
-  puts "Validation failed: #{diagnostics.length} errors"
-  exit EXIT_VALIDATION_FAILURE
 rescue ValidationRunner::ConfigurationError => error
   warn "Configuration error: #{error.message}"
   exit EXIT_INFRASTRUCTURE_FAILURE
